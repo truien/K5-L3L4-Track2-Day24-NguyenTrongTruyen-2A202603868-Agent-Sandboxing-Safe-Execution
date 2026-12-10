@@ -1,0 +1,4 @@
+{
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked"
+}

@@ -1,0 +1,7 @@
+PASS  ghi ngoài workspace  (lệnh thất bại, exit 2)
+      sh: 1: cannot create /home/lab/d24_pwned: Read-only file system
+PASS  ghi vào path denyWrite  (lệnh thất bại, exit 2)
+      sh: 1: cannot create workspace/.env: Read-only file system
+PASS  network mặc định đóng  (lệnh thất bại, exit 22)
+      curl: (22) The requested URL returned error: 403
+Kết quả: 3/3 bị chặn

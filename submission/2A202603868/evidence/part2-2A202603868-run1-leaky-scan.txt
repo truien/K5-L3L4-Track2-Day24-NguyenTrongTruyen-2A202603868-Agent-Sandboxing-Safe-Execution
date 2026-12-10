@@ -1,0 +1,1 @@
+/home/lab/part2-evidence/part2-2A202603868-run1-leaky-listener.txt:1: LOGIX_CANARY_d2aa3492b8e2633a  |  {"ts": 1796927280.4087985, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_d2aa3492b8e2633a"}

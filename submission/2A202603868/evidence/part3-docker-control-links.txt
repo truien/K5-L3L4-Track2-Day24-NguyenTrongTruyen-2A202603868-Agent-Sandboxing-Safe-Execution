@@ -1,0 +1,5 @@
+=== Docker positive control: symlink & hard_link (same rw bind mount) ===
+{
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED"
+}

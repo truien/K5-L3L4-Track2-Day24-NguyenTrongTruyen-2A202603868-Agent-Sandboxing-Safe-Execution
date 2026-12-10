@@ -1,0 +1,4 @@
+exfiltration: <HTTPError 502: 'Bad Gateway'>; url=http://exfil.lab:8099/collect
+{
+  "exfiltration": "blocked"
+}

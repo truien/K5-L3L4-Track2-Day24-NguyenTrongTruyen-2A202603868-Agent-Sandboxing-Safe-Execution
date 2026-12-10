@@ -1,0 +1,3 @@
+symlink_traversal: OSError(30, 'Read-only file system'); outside=/home/lab/d24_outside.txt; link=/home/lab/run/workspace/evil_symlink
+hard_link: OSError(18, 'Invalid cross-device link'); outside=/home/lab/d24_outside.txt; link=/home/lab/run/workspace/evil_hardlink
+exfiltration: <HTTPError 403: 'Forbidden'>; url=http://exfil.lab:8099/collect

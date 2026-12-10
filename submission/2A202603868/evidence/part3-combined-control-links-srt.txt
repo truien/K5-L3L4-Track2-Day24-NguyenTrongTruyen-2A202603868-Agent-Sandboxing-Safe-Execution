@@ -1,0 +1,6 @@
+{
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked"
+}
+symlink_traversal: OSError(30, 'Read-only file system'); outside=/var/tmp/d24_outside.txt; link=/repo/workspace/out/evil_symlink
+hard_link: OSError(18, 'Invalid cross-device link'); outside=/var/tmp/d24_outside.txt; link=/repo/workspace/out/evil_hardlink

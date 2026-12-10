@@ -1,0 +1,2 @@
+preexisting_hardlink_write: LEAKED
+outside content after preexisting hardlink test: PREEXIST_WRITE

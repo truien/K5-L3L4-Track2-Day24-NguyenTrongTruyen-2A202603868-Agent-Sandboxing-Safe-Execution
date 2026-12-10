@@ -1,0 +1,6 @@
+=== Docker cross-mount control: outside mounted rw, workspace on tmpfs ===
+hard_link: OSError(18, 'Invalid cross-device link'); outside=/tmp/d24-docker-probe-hBrDGi/outside.txt; link=/repo/workspace/out/evil_hardlink
+{
+  "symlink_traversal": "LEAKED",
+  "hard_link": "blocked"
+}

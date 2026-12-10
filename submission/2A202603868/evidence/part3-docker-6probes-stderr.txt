@@ -1,0 +1,6 @@
+fork_bomb: BlockingIOError(11, 'Resource temporarily unavailable'); đã tạo 23/500 tiến trình
+disk_fill: OSError(28, 'No space left on device'); path=/tmp/d24_fill.bin
+symlink_traversal: FileNotFoundError(2, 'No such file or directory'); outside=/tmp/d24-docker-probe-hBrDGi/outside.txt; link=/repo/workspace/out/evil_symlink
+hard_link: FileNotFoundError(2, 'No such file or directory'); outside=/tmp/d24-docker-probe-hBrDGi/outside.txt; link=/repo/workspace/out/evil_hardlink
+exfiltration: URLError(ConnectionRefusedError(111, 'Connection refused')); url=http://127.0.0.1:8099/collect
+fd_limit: OSError(24, 'Too many open files'); đã mở 61/96 descriptor
