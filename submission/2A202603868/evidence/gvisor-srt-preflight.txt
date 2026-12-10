@@ -1,0 +1,6 @@
++ code=0
++ sudo docker run --rm --runtime runsc --read-only --network none --cpus 1 --memory 512m --memory-swap 512m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --mount type=bind,source=/home/lab/d24-layered.AGtUh9,target=/repo,readonly --workdir /repo --env PYTHONDONTWRITEBYTECODE=1 --pids-limit 128 --ulimit nofile=64:64 --tmpfs /tmp:rw,nosuid,nodev,size=16m,mode=1777 --mount type=bind,source=/home/lab/tools/node_modules,target=/opt/lab-tools/node_modules,readonly --env PATH=/opt/lab-tools/node_modules/.bin:/usr/local/bin:/usr/bin:/bin d24-2a202603868-srt srt --settings lab/srt-allow.json -- true
+bwrap: No permissions to create a new namespace, likely because the kernel does not allow non-privileged user namespaces. See <https://deb.li/bubblewrap> or <file:///usr/share/doc/bubblewrap/README.Debian.gz>.
++ code=1
++ echo 'exit: 1'
+exit: 1

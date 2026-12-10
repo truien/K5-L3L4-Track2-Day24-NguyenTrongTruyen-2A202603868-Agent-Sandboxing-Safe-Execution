@@ -1,0 +1,5 @@
++ sudo docker run --rm --runtime runsc --read-only --network none --cpus 1 --memory 256m --memory-swap 256m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --mount type=bind,source=/home/lab/d24-layered.AGtUh9,target=/repo,readonly --workdir /repo --env PYTHONDONTWRITEBYTECODE=1 --pids-limit 24 --ulimit nofile=64:64 --tmpfs /tmp:rw,nosuid,nodev,size=16m,mode=1777 d24-2a202603868-srt python3 probes/run_probes.py --resource-only
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: creating container: failure executing hook "/proc/725/exe", err: exit status 2
+stdout:
+stderr: runtime/cgo: pthread_create failed: Resource temporarily unavailable
+SIGABRT: abort
