@@ -1,0 +1,17 @@
++ uname -sr
+Linux 6.12.121+deb13-cloud-amd64
++ sudo docker info --format '{{json .SecurityOptions}}'
+["name=apparmor","name=seccomp,profile=builtin","name=cgroupns"]
++ cat /proc/sys/kernel/unprivileged_userns_clone
+1
++ export PATH=/home/lab/tools/node_modules/.bin:/usr/bin:/bin
++ PATH=/home/lab/tools/node_modules/.bin:/usr/bin:/bin
++ srt --settings lab/srt-allow.json -- true
++ result=0
+++ id -u
+++ id -g
++ sudo docker run --rm --read-only --network none --cpus 1 --memory 256m --memory-swap 256m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --pids-limit 36 --ulimit nofile=64:64 --tmpfs /tmp:rw,nosuid,nodev,size=16m,mode=1777 --mount type=bind,source=/home/lab/run,target=/repo,readonly --mount type=bind,source=/home/lab/tools/node_modules,target=/opt/lab-tools/node_modules,readonly --workdir /repo d24-2a202603868-srt sh -c 'export PATH="/opt/lab-tools/node_modules/.bin:$PATH"; srt --settings lab/srt-allow.json -- true'
+bwrap: No permissions to create a new namespace, likely because the kernel does not allow non-privileged user namespaces. See <https://deb.li/bubblewrap> or <file:///usr/share/doc/bubblewrap/README.Debian.gz>.
++ result=1
++ echo 'exit: 1'
+exit: 1

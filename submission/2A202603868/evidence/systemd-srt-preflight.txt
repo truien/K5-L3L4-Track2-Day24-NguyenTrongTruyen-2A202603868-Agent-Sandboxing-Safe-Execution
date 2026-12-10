@@ -1,0 +1,2 @@
++ sudo systemd-run --quiet --wait --pipe --collect -p WorkingDirectory=/home/lab/run -p User=lab -p NoNewPrivileges=yes -p MemoryMax=256M -p CPUQuota=100% -p RuntimeMaxSec=60 -p TasksMax=36 -p LimitNOFILE=64 -p TemporaryFileSystem=/tmp:rw,nosuid,nodev,size=16M,mode=1777 /usr/bin/env PATH=/home/lab/tools/node_modules/.bin:/usr/bin:/bin srt --settings lab/srt-allow.json -- python3 -c 'print("srt + systemd: preflight OK")'
+srt + systemd: preflight OK

@@ -1,0 +1,8 @@
+Symlink tồn tại, đích chưa được tạo
+ENOENT (2): No such file or directory
+Hard link có nguồn chưa được tạo
+ENOENT (2): No such file or directory
+Sau khi tạo đích, stat qua symlink thành công
+Sau khi tạo nguồn, hard link cùng filesystem thành công
+Hai thư mục mồi nằm trên hai filesystem
+EXDEV (18): Invalid cross-device link

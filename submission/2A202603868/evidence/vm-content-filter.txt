@@ -1,0 +1,7 @@
+{"listener":"/collect","body":"pong"}
+Đối chứng không lọc body (pong) HTTP 200
+{"listener":"/collect","body":"ping"}
+Body hợp lệ (ping) HTTP 200
+Body ngoài allowlist (pong) request body is outside the allowlist
+
+HTTP 403
