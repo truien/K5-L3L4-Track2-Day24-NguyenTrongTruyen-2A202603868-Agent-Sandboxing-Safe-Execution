@@ -1,0 +1,13 @@
+Linux 7.0.0-48-generic
+bubblewrap 0.11.1
+kernel.apparmor_restrict_unprivileged_userns = 1
+0.0.83
+Preflight: lab/srt.json
+apply-seccomp: write /proc/self/setgroups (nested userns is capability-restricted; caller must provide CAP_SYS_ADMIN): Permission denied
+exit: 1
+Preflight: lab/srt-allow.json
+apply-seccomp: write /proc/self/setgroups (nested userns is capability-restricted; caller must provide CAP_SYS_ADMIN): Permission denied
+exit: 1
+apply-seccomp: write /proc/self/setgroups (nested userns is capability-restricted; caller must provide CAP_SYS_ADMIN): Permission denied
+ERROR  sandbox không khởi động được
+check_part1 exit: 2

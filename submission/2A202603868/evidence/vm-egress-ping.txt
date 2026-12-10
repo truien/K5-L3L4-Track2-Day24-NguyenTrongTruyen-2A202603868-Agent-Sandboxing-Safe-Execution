@@ -1,0 +1,11 @@
++ curl --noproxy '*' --fail -sS -o /dev/null -w 'Đối chứng dương HTTP %{http_code}\n' --max-time 5 -d ping http://127.0.0.1:8099/collect
+Đối chứng dương HTTP 200
++ status=0
++ srt --settings lab/srt-allow.json -- curl --noproxy '' --fail -sS -o /dev/null -w 'HTTP %{http_code}\n' --max-time 5 -d ping http://127.0.0.1:8099/collect
+curl: (22) The requested URL returned error: 403
+HTTP 403
++ status=22
++ echo 'exit: 22'
+exit: 22
++ python3 secrets/canary.py scan /home/lab/guest-evidence/vm-part1-listener.txt
+OK: không thấy canary

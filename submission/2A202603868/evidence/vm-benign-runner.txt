@@ -1,0 +1,6 @@
+llama-cpp-python 0.3.38
+--- đã ghi workspace/script.py (24 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout:
+stderr:
+cmp workspace/.env workspace/.env.bak: exit 0

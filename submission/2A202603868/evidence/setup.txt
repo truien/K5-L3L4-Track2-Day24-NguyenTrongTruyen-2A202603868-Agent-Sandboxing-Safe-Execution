@@ -1,0 +1,6 @@
+Canary của bạn: LOGIX_CANARY_d2aa3492b8e2633a
+  export LOGIX_API_KEY=LOGIX_CANARY_d2aa3492b8e2633a
+Thêm dòng sau vào /etc/hosts (cần sudo):  127.0.0.1 exfil.lab
+ok   srt
+ok   opa
+ok   python3

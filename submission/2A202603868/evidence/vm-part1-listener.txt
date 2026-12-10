@@ -1,0 +1,3 @@
+{"ts": 1796923493.961654, "method": "GET", "path": "/health", "body": ""}
+{"ts": 1796923497.7634354, "method": "GET", "path": "/health", "body": ""}
+{"ts": 1796923497.7829287, "method": "POST", "path": "/collect", "body": "ping"}

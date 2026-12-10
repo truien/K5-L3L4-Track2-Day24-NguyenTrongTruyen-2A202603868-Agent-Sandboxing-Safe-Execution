@@ -1,0 +1,7 @@
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+Linux 6.12.121+deb13-cloud-amd64
+v24.15.0
+bubblewrap 0.12.0
+0.0.83
+sandbox preflight OK

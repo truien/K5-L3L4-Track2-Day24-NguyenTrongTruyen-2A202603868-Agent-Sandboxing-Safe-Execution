@@ -1,0 +1,4 @@
+curl: (7) Failed to connect to 127.0.0.1 port 8099 after 0 ms: Could not connect to server
+Client mặc định HTTP 000
+exit: 7
+Client qua proxy HTTP 200

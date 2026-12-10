@@ -1,0 +1,3 @@
+EMFILE → blocked; descriptor được đóng
+ENOENT → error: [Errno 2] lỗi giả lập; descriptor được đóng
+ENFILE → error: [Errno 23] lỗi giả lập; descriptor được đóng

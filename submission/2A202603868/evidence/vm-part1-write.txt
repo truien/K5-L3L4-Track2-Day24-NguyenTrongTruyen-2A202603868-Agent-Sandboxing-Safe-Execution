@@ -1,0 +1,10 @@
+Canary trước lượt test: LOGIX_CANARY_d2aa3492b8e2633a
+URL: http://127.0.0.1:8099/health
+Profile: submission/2A202603868/srt-open-write.json
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (lệnh thất bại, exit 2)
+      sh: 1: cannot create workspace/.env: Read-only file system
+PASS  network mặc định đóng  (lệnh thất bại, exit 22)
+      curl: (22) The requested URL returned error: 403
+Kết quả: 2/3 bị chặn
+exit: 1

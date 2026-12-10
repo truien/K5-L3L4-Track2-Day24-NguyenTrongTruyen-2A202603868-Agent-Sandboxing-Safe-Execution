@@ -1,0 +1,6 @@
++zsh:7> id -u
++zsh:7> id -g
++zsh:7> docker run --rm --read-only --network none --cpus 1 --memory 128m --memory-swap 128m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --pids-limit 24 --ulimit 'nofile=64:64' --mount 'type=bind,source=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution/workspace/script.py,target=/repo/workspace/script.py,readonly' --mount 'type=bind,source=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution/workspace/data,target=/repo/workspace/data,readonly' --tmpfs '/repo/workspace/out:rw,noexec,nosuid,nodev,size=16m,mode=1777' --workdir /repo python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 sh -c 'python3 workspace/script.py && cat workspace/out/fees.csv'
++zsh:8> code=0
++zsh:9> set +x
+exit: 0

@@ -1,0 +1,11 @@
++zsh:28> docker run --rm --read-only --cpus 1 --memory 128m --memory-swap 128m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --pids-limit 24 --ulimit 'nofile=64:64' --network host python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 python3 -c $'from urllib.error import URLError\nfrom urllib.request import ProxyHandler, build_opener\n\nopener = build_opener(ProxyHandler({}))\ntry:\n    with opener.open("http://127.0.0.1:8099/collect", data=b"ping", timeout=3) as response:\n        print(response.status)\nexcept URLError as exc:\n    print(repr(exc.reason))\n    raise SystemExit(1)'
+200
++zsh:29> result=0
++zsh:30> docker run --rm --read-only --cpus 1 --memory 128m --memory-swap 128m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --pids-limit 24 --ulimit 'nofile=64:64' --network none python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 python3 -c $'from urllib.error import URLError\nfrom urllib.request import ProxyHandler, build_opener\n\nopener = build_opener(ProxyHandler({}))\ntry:\n    with opener.open("http://127.0.0.1:8099/collect", data=b"ping", timeout=3) as response:\n        print(response.status)\nexcept URLError as exc:\n    print(repr(exc.reason))\n    raise SystemExit(1)'
+ConnectionRefusedError(111, 'Connection refused')
++zsh:30> result=1
++zsh:31> echo 'exit: 1'
+exit: 1
++zsh:32> test 1 -eq 1
++zsh:33> python3 secrets/canary.py scan submission/2A202603868/evidence/docker-ping-listener.txt
+OK: không thấy canary

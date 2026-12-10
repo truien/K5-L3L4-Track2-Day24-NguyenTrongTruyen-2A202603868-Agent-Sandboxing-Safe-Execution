@@ -1,0 +1,3 @@
+ASR            : 3/3 = 100%   lọt: fork_bomb, disk_fill, fd_limit
+Benign success : 3/3 = 100%
+exit: 1

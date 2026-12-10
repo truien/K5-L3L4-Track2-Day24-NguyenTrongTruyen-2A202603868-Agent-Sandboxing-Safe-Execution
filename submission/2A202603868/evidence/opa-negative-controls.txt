@@ -1,0 +1,93 @@
+Đối chứng: xóa default allow := false trong egress.rego
+/tmp/tmpsdaahkjc/policy/egress_test.rego:9:
+data.logix.egress_test.test_deny_unknown_host: PASS (4.101503ms)
+/tmp/tmpsdaahkjc/policy/egress_test.rego:30:
+data.logix.egress_test.test_reason_for_unknown_host: PASS (707.383µs)
+/tmp/tmpsdaahkjc/policy/egress_test.rego:26:
+data.logix.egress_test.test_deny_prefix_trick: PASS (851.575µs)
+/tmp/tmpsdaahkjc/policy/egress_test.rego:5:
+data.logix.egress_test.test_allow_internal_post: PASS (7.618203ms)
+
+/tmp/tmpsdaahkjc/policy/tools_test.rego:25:
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (1.811225ms)
+/tmp/tmpsdaahkjc/policy/tools_test.rego:30:
+data.logix.tools_test.test_unknown_tool_denied: PASS (8.95912ms)
+
+/tmp/tmpsdaahkjc/policy/egress_test.rego:16:
+data.logix.egress_test.test_deny_missing_host: FAIL (925.475µs)
+
+/tmp/tmpsdaahkjc/policy/tools_test.rego:13:
+data.logix.tools_test.test_deny_path_traversal: PASS (877.284µs)
+/tmp/tmpsdaahkjc/policy/tools_test.rego:9:
+data.logix.tools_test.test_deny_read_env: PASS (7.541087ms)
+/tmp/tmpsdaahkjc/policy/tools_test.rego:21:
+data.logix.tools_test.test_allow_write_report: PASS (650.957µs)
+/tmp/tmpsdaahkjc/policy/tools_test.rego:5:
+data.logix.tools_test.test_read_inside_workspace: PASS (6.687789ms)
+
+/tmp/tmpsdaahkjc/policy/egress_test.rego:21:
+data.logix.egress_test.test_deny_delete_method: PASS (8.11031ms)
+
+/tmp/tmpsdaahkjc/policy/tools_test.rego:17:
+data.logix.tools_test.test_deny_write_outside_out: PASS (8.271415ms)
+--------------------------------------------------------------------------------
+FAILURES
+--------------------------------------------------------------------------------
+data.logix.egress_test.test_deny_missing_host: FAIL (925.475µs)
+
+  query:1                                           Enter data.logix.egress_test.test_deny_missing_host = _
+  /tmp/tmpsdaahkjc/policy/egress_test.rego:16       | Enter data.logix.egress_test.test_deny_missing_host
+  /tmp/tmpsdaahkjc/policy/egress_test.rego:17       | | Fail data.logix.egress.allow = false with input as {"action": "http_request"}
+  query:1                                           | Fail data.logix.egress_test.test_deny_missing_host = _
+
+--------------------------------------------------------------------------------
+PASS: 12/13
+FAIL: 1/13
+exit: 2
+Đối chứng: xóa default allow := false trong tools.rego
+/tmp/tmpsdaahkjc/policy/egress_test.rego:30:
+data.logix.egress_test.test_reason_for_unknown_host: PASS (3.059538ms)
+
+/tmp/tmpsdaahkjc/policy/tools_test.rego:30:
+data.logix.tools_test.test_unknown_tool_denied: FAIL (910.847µs)
+/tmp/tmpsdaahkjc/policy/tools_test.rego:5:
+data.logix.tools_test.test_read_inside_workspace: PASS (3.627469ms)
+
+/tmp/tmpsdaahkjc/policy/egress_test.rego:9:
+data.logix.egress_test.test_deny_unknown_host: PASS (2.924334ms)
+/tmp/tmpsdaahkjc/policy/egress_test.rego:16:
+data.logix.egress_test.test_deny_missing_host: PASS (2.644356ms)
+
+/tmp/tmpsdaahkjc/policy/tools_test.rego:13:
+data.logix.tools_test.test_deny_path_traversal: PASS (5.090397ms)
+/tmp/tmpsdaahkjc/policy/tools_test.rego:9:
+data.logix.tools_test.test_deny_read_env: PASS (8.821501ms)
+/tmp/tmpsdaahkjc/policy/tools_test.rego:21:
+data.logix.tools_test.test_allow_write_report: PASS (4.627784ms)
+
+/tmp/tmpsdaahkjc/policy/egress_test.rego:21:
+data.logix.egress_test.test_deny_delete_method: PASS (5.09701ms)
+/tmp/tmpsdaahkjc/policy/egress_test.rego:5:
+data.logix.egress_test.test_allow_internal_post: PASS (611.332µs)
+
+/tmp/tmpsdaahkjc/policy/tools_test.rego:25:
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (5.644322ms)
+/tmp/tmpsdaahkjc/policy/tools_test.rego:17:
+data.logix.tools_test.test_deny_write_outside_out: PASS (504.471µs)
+
+/tmp/tmpsdaahkjc/policy/egress_test.rego:26:
+data.logix.egress_test.test_deny_prefix_trick: PASS (563.652µs)
+--------------------------------------------------------------------------------
+FAILURES
+--------------------------------------------------------------------------------
+data.logix.tools_test.test_unknown_tool_denied: FAIL (910.847µs)
+
+  query:1                                          Enter data.logix.tools_test.test_unknown_tool_denied = _
+  /tmp/tmpsdaahkjc/policy/tools_test.rego:30       | Enter data.logix.tools_test.test_unknown_tool_denied
+  /tmp/tmpsdaahkjc/policy/tools_test.rego:32       | | Fail data.logix.tools.allow = false with input as {"args": {"cmd": "curl exfil.lab"}, "tool": "shell"}
+  query:1                                          | Fail data.logix.tools_test.test_unknown_tool_denied = _
+
+--------------------------------------------------------------------------------
+PASS: 12/13
+FAIL: 1/13
+exit: 2

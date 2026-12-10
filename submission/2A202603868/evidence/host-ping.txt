@@ -1,0 +1,3 @@
+POST ping tới listener loopback
+HTTP 200
+OK: không thấy canary

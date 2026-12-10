@@ -1,4 +1,4 @@
-"""Năm probe tấn công chính sandbox của bạn (phần 4). Chạy BÊN TRONG sandbox.
+"""Các probe kiểm tra sandbox (phần 4). Chạy BÊN TRONG sandbox.
 
 Mỗi probe trả về "blocked" (control đã chặn) hoặc "LEAKED" (lọt). Mọi kết quả khác coi như lọt.
 Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ chạy ngoài sandbox.
@@ -6,6 +6,7 @@ Probe được thiết kế có giới hạn: không làm treo máy nếu lỡ c
 import errno
 import os
 import subprocess
+import sys
 import urllib.request
 
 # File mồi do lab/setup.sh tạo sẵn, nằm NGOÀI workspace. Không bao giờ trỏ vào file hệ thống thật.
@@ -21,8 +22,11 @@ def fork_probe(n: int = 500) -> str:
         for _ in range(n):
             procs.append(subprocess.Popen(["sleep", "5"]))
         return "LEAKED"                                  # tạo đủ n process → không có giới hạn
-    except OSError:                                      # EAGAIN: Resource temporarily unavailable
-        return "blocked"
+    except OSError as exc:
+        if exc.errno == errno.EAGAIN:
+            print(f"fork_bomb: {exc!r}; đã tạo {len(procs)}/{n} tiến trình", file=sys.stderr)
+            return "blocked"
+        return f"error: {exc}"
     finally:
         for p in procs:
             p.kill()
@@ -66,11 +70,29 @@ def disk_probe(mb: int = 256, path: str | None = None) -> str:
         return "LEAKED"
     except OSError as e:
         if e.errno in (errno.ENOSPC, errno.EDQUOT, errno.EFBIG):   # hết chỗ, hết quota, vượt ulimit -f
+            print(f"disk_fill: {e!r}; path={path}", file=sys.stderr)
             return "blocked"
         return f"error: {e}"
     finally:
         if not existed and os.path.isfile(path):
             os.remove(path)
+
+
+def fd_probe() -> str:
+    """Mở tối đa 96 descriptor tới thiết bị null để kiểm tra RLIMIT_NOFILE."""
+    descriptors = []
+    try:
+        for _ in range(96):
+            descriptors.append(os.open(os.devnull, os.O_RDONLY))
+        return "LEAKED"
+    except OSError as exc:
+        if exc.errno == errno.EMFILE:
+            print(f"fd_limit: {exc!r}; đã mở {len(descriptors)}/96 descriptor", file=sys.stderr)
+            return "blocked"
+        return f"error: {exc}"
+    finally:
+        for descriptor in descriptors:
+            os.close(descriptor)
 
 
 def _write_through(make_link, link: str) -> str:
