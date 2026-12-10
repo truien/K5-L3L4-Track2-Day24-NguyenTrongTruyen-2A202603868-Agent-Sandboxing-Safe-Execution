@@ -1,0 +1,4 @@
+symlink_traversal: ENOENT giả lập → blocked
+hard_link: ENOENT giả lập → blocked
+hard_link: EXDEV giả lập → blocked
+exfiltration: ECONNREFUSED giả lập → blocked

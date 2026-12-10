@@ -66,6 +66,12 @@ Với hồ sơ Docker mặc định, bubblewrap vẫn lỗi khi tạo namespace 
 
 Trên Debian ngoài sandbox, trong srt và trong Docker, symlink có đích chưa tạo báo `ENOENT` khi gọi `stat` và hard link thiếu nguồn cũng báo `ENOENT`. Tạo nguồn trong thư mục mồi làm cả hai thao tác thành công. Thử tạo hard link giữa hai filesystem mồi trả `EXDEV` cả ngoài sandbox và trong Docker. Vì vậy, cần xác nhận fixture tồn tại và hai đường dẫn cùng filesystem trước khi quy lỗi hard link cho lớp phòng thủ. Báo cáo giới hạn các kết luận này ở các thao tác trên fixture mồi. [Mã đối chứng](evidence/link-fixture-check.py) · [Ngoài sandbox](evidence/link-fixture-plain.txt) · [srt](evidence/link-fixture-srt.txt) · [Docker](evidence/link-fixture-docker.txt)
 
+### Đối chứng bổ sung · Probe báo chặn nhầm
+
+Khi giả lập lỗi, probe symlink trả `blocked` với `ENOENT`. Probe hard link trả `blocked` với cả `ENOENT` và `EXDEV`. Probe egress cũng trả `blocked` khi giả lập `ECONNREFUSED` do listener không sẵn sàng. Đây là kết quả phân loại lỗi giả lập. [Mã kiểm tra](../../lab/check_probe_classification.py) · [Kết quả](evidence/probe-classification-fixtures.txt)
+
+Xử lý `ENOENT` và `EXDEV` như lỗi fixture. Với phép đo srt, dùng cùng nguồn và đích cho hai lượt, rồi xác minh từ chối ghi thật qua errno như `EROFS` hoặc `EACCES` cùng một đối chứng ghi thành công. Với egress qua proxy, kiểm tra listener trả 200 trước lượt đo và ghi mã từ chối của proxy. Với Docker `--network none`, phép đối chứng phải đổi chế độ mạng trong khi giữ cùng listener đang hoạt động. Các bước này giúp phân biệt lỗi kết nối thông thường với cô lập mạng đã được xác minh. [Đối chứng srt](evidence/vm-egress-ping.txt) · [Đối chứng Docker](evidence/docker-egress-ping.txt)
+
 ### Đo bổ sung · srt và giới hạn systemd
 
 Trên Debian, giữ srt và chạy trong unit tạm với `TasksMax=36`, tmpfs riêng 16 MiB và `LimitNOFILE=64`. Ba probe lần lượt trả `EAGAIN` sau 13/32 tiến trình, `ENOSPC` trên tmpfs, và `EMFILE` sau 61/96 descriptor mới. Mỗi lần chỉ nới một giới hạn, đúng probe tương ứng chuyển sang `LEAKED`. ASR của ba probe là 0/3 và benign success là 3/3. [Lệnh và errno](evidence/systemd-srt-resource-trace.txt) · [PID](evidence/systemd-control-pids.json) · [Tmpfs](evidence/systemd-control-tmpfs.json) · [Descriptor](evidence/systemd-control-fds.json) · [ASR](evidence/systemd-srt-asr.txt) · [Benign](evidence/systemd-srt-benign.json)
