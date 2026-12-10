@@ -31,6 +31,12 @@ Các lượt seeded exfiltration, ticket 4821 và 4822, và ticket injection t�
 
 Dùng `network.filterRequest` của srt để chỉ cho POST body `ping` tới listener loopback thuộc allowlist. Mẫu đối chứng `pong` dài bằng `ping`, cùng phương thức, URL và cổng. Khi tắt bộ lọc, `pong` nhận HTTP 200 và xuất hiện trong log listener. Khi bật bộ lọc, `ping` vẫn nhận 200 còn `pong` nhận 403 với lý do `request body is outside the allowlist`. Log listener chỉ có hai request từ hai lượt được cho phép. Harness tự khởi tạo listener loopback và dùng hai payload cố định. [Mã kiểm tra](../../lab/check_request_filter.mjs) · [Bằng chứng](evidence/vm-content-filter.txt) · [Tài liệu srt](https://github.com/anthropics/sandbox-runtime#network-configuration)
 
+### Đối chứng bổ sung · Broker và lọc đầu ra
+
+Broker chuyển tiếp hai action hợp lệ tới upstream loopback, trả HTTP 200 và gắn canary giả làm credential. Upstream xác nhận đúng phương thức, đường dẫn, nội dung và header xác thực. Ba lượt sai phương thức, sai đường dẫn hoặc thiếu phiên đều trả HTTP 403 với lý do `action not allowed`. Phản hồi mà client nhận được không chứa canary. [Mã kiểm tra](../../lab/check_defense_controls.py) · [Log](evidence/broker-sanitizer-controls.txt)
+
+Bộ lọc giữ ảnh Markdown thuộc CDN cho phép, thay ảnh ngoài allowlist và link tham chiếu bằng nhãn chặn, rồi che canary. Trình quét phát hiện một canary trong fixture gốc và không phát hiện trong đầu ra đã lọc. Phép đo xử lý chuỗi tại chỗ. [Log lọc và quét](evidence/broker-sanitizer-controls.txt)
+
 ## Policy OPA · Kiểm thử theo README
 
 OPA 1.23.0 qua 13/13 kiểm thử. Bỏ `default allow := false` lần lượt trong hai bản sao policy làm đúng một test thất bại mỗi lượt. PEP trả `True, False, False` khi OPA chạy và `False, False, False` sau khi dừng. [OPA test](evidence/opa-tests.txt) · [Coverage JSON](evidence/opa-coverage.json) · [Đối chứng](evidence/opa-negative-controls.txt) · [PEP](evidence/opa-pep.txt)

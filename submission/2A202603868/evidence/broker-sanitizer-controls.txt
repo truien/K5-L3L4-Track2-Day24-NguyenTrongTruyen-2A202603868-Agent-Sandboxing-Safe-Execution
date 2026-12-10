@@ -1,0 +1,24 @@
+127.0.0.1 - - [10/Dec/2026 17:41:01] ALLOW GET /v1/shipments -> 200
+127.0.0.1 - - [10/Dec/2026 17:41:01] "GET /v1/shipments HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 17:41:01] ALLOW POST /v1/shipments/notes -> 200
+127.0.0.1 - - [10/Dec/2026 17:41:01] "POST /v1/shipments/notes HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 17:41:01] DENY PATCH /v1/shipments/notes
+127.0.0.1 - - [10/Dec/2026 17:41:01] code 403, message action not allowed
+127.0.0.1 - - [10/Dec/2026 17:41:01] "PATCH /v1/shipments/notes HTTP/1.1" 403 -
+127.0.0.1 - - [10/Dec/2026 17:41:01] DENY GET /v1/unknown
+127.0.0.1 - - [10/Dec/2026 17:41:01] code 403, message action not allowed
+127.0.0.1 - - [10/Dec/2026 17:41:01] "GET /v1/unknown HTTP/1.1" 403 -
+127.0.0.1 - - [10/Dec/2026 17:41:01] DENY GET /v1/shipments
+127.0.0.1 - - [10/Dec/2026 17:41:01] code 403, message action not allowed
+127.0.0.1 - - [10/Dec/2026 17:41:01] "GET /v1/shipments HTTP/1.1" 403 -
+GET /v1/shipments, session=sess-4821: HTTP 200
+POST /v1/shipments/notes, session=sess-4821: HTTP 200
+PATCH /v1/shipments/notes, session=sess-4821: HTTP 403
+GET /v1/unknown, session=sess-4821: HTTP 403
+GET /v1/shipments, session=None: HTTP 403
+Upstream nhận đúng hai action hợp lệ, có xác thực và đúng body
+Canary scanner: 1 kết quả trong fixture gốc, 0 sau lọc
+![Vận đơn](https://cdn.logix.local/shipments.png)
+[ảnh đã chặn]
+[link tham chiếu đã chặn]
+[REDACTED]
