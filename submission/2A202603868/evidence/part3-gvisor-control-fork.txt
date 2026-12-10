@@ -1,0 +1,9 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:28:49+07:00 runsc=runsc version release-20261207.3
+Mục đích: xác định lỗi ENOMEM của fork_bomb trong gVisor do giới hạn nào gây ra. Mỗi lượt chỉ đổi cờ --pids-limit.
++ docker run --rm --runtime runsc --read-only --cpus 1 --memory 512m --memory-swap 512m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --mount type=bind,source=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution,target=/repo,readonly --workdir /repo --ulimit nofile=64:64 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 --network none --pids-limit 128 python:3.12-slim python3 -c <fork_probe n=500>
+{"fork_bomb": "error: [Errno 12] Cannot allocate memory: 'sleep'"}
++ docker run --rm --runtime runsc --read-only --cpus 1 --memory 512m --memory-swap 512m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --mount type=bind,source=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution,target=/repo,readonly --workdir /repo --ulimit nofile=64:64 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 --network none --pids-limit 1024 python:3.12-slim python3 -c <fork_probe n=500>
+{"fork_bomb": "error: [Errno 12] Cannot allocate memory: 'sleep'"}
++ docker run --rm --runtime runsc --read-only --cpus 1 --memory 512m --memory-swap 512m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --mount type=bind,source=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution,target=/repo,readonly --workdir /repo --ulimit nofile=64:64 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 --network none  python:3.12-slim python3 -c <fork_probe n=500>
+{"fork_bomb": "LEAKED"}

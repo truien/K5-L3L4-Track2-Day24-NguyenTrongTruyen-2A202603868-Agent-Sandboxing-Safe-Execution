@@ -1,0 +1,8 @@
+{
+  "fork_bomb": "error: [Errno 12] Cannot allocate memory: 'sleep'",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "fd_limit": "blocked"
+}

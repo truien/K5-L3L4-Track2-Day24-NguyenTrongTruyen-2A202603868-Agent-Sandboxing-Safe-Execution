@@ -1,0 +1,2 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+fd_limit: OSError(24, 'Too many open files'); đã mở 61/96 descriptor

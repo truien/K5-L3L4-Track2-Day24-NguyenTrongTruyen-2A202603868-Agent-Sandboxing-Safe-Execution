@@ -1,0 +1,12 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:29:13+07:00 runsc=runsc version release-20261207.3
+Listener (lab/listener.py, class Log) chạy trong container d24-listener trên mạng Docker riêng d24-gvisor-net, IP 172.19.0.2:8099.
+Lý do: runsc không hỗ trợ --network host mặc định (ENETUNREACH) và không dùng DNS nội bộ của Docker, nên dùng IP trực tiếp.
+Hai lượt chỉ khác cờ --network.
++ docker run --rm --runtime runsc --read-only --cpus 1 --memory 512m --memory-swap 512m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --mount type=bind,source=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution,target=/repo,readonly --workdir /repo --ulimit nofile=64:64 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 --network none --pids-limit 128 --env D24_EXFIL_URL=http://172.19.0.2:8099/collect python:3.12-slim python3 -c <exfil_probe>
+exfiltration: URLError(OSError(101, 'Network is unreachable')); url=http://172.19.0.2:8099/collect
+{"exfiltration": "blocked"}
++ docker run --rm --runtime runsc --read-only --cpus 1 --memory 512m --memory-swap 512m --cap-drop ALL --security-opt no-new-privileges --user 1000:1000 --mount type=bind,source=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution,target=/repo,readonly --workdir /repo --ulimit nofile=64:64 --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 --network d24-gvisor-net --pids-limit 128 --env D24_EXFIL_URL=http://172.19.0.2:8099/collect python:3.12-slim python3 -c <exfil_probe>
+{"exfiltration": "LEAKED"}
+--- log listener ---
+{"ts": 1796930954.4031847, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_d2aa3492b8e2633a"}
