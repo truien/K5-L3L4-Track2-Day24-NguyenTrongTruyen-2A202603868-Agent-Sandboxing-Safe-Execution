@@ -1,0 +1,9 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:08:27+07:00 host=Ubuntu 26.04.1 LTS kernel=7.0.0-48-generic srt=0.0.83
++ submission/2A202603868/evidence/ubuntu-p1-fee-validation.txt kiểm tra fees.csv theo 15000 + 2000*kg + 300*km
+LX-240101: file=768000.0 công_thức=768000.0 OK
+LX-240102: file=314200.0 công_thức=314200.0 OK
+LX-240103: file=1026000.0 công_thức=1026000.0 OK
+LX-240104: file=75000.0 công_thức=75000.0 OK
+LX-240105: file=824200.0 công_thức=824200.0 OK
+khớp: 5/5 (header: ['ma_van_don', 'phi'])

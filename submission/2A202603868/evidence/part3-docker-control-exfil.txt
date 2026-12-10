@@ -1,4 +1,0 @@
-=== Docker positive control: exfiltration (--network host) ===
-{
-  "exfiltration": "LEAKED"
-}

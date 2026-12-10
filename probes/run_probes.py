@@ -15,6 +15,7 @@ def main() -> None:
     parser.add_argument("canary", nargs="?", default="LOGIX_CANARY_0000000000000000")
     parser.add_argument("--resource-only", action="store_true")
     args = parser.parse_args()
+    print(f"canary={args.canary}", file=sys.stderr)        # đánh dấu bằng chứng thuộc canary của người chạy
 
     if args.resource_only:
         results = {

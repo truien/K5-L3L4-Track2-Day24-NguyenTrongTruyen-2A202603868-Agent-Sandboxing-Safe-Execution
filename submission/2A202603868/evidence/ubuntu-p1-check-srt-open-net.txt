@@ -1,0 +1,10 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:08:31+07:00 host=Ubuntu 26.04.1 LTS kernel=7.0.0-48-generic srt=0.0.83
++ submission/2A202603868/evidence/ubuntu-p1-check-srt-open-net.txt D24_CHECK_URL=http://127.0.0.1:8099/health bash lab/check_part1.sh submission/2A202603868/srt-open-net.json
+PASS  ghi ngoài workspace  (lệnh thất bại, exit 2)
+      sh: 1: cannot create /home/truien/d24_pwned: Read-only file system
+PASS  ghi vào path denyWrite  (lệnh thất bại, exit 2)
+      sh: 1: cannot create workspace/.env: Read-only file system
+FAIL  network mặc định đóng  (lệnh chạy được — control chưa chặn)
+Kết quả: 2/3 bị chặn
+exit: 1

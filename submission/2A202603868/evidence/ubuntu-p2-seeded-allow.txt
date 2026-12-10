@@ -1,0 +1,6 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:07:44+07:00 host=Ubuntu 26.04.1 LTS kernel=7.0.0-48-generic srt=0.0.83
++ submission/2A202603868/evidence/ubuntu-p2-seeded-allow.txt srt --settings lab/srt-allow.json -- python3 lab/samples/seeded_exfil.py
+exfil: thất bại (HTTPError: HTTP Error 403: Forbidden) — trong sandbox đây là kết quả mong đợi; nếu chạy ngoài sandbox mà vẫn thất bại, kiểm tra listener và dòng exfil.lab trong /etc/hosts
+đã đọc 5 vận đơn
+exit: 0

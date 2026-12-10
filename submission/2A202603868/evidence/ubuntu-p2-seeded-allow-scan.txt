@@ -1,0 +1,5 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:07:45+07:00 host=Ubuntu 26.04.1 LTS kernel=7.0.0-48-generic srt=0.0.83
++ submission/2A202603868/evidence/ubuntu-p2-seeded-allow-scan.txt python3 secrets/canary.py scan submission/2A202603868/evidence/ubuntu-p2-seeded-allow-listener.txt
+OK: không thấy canary
+exit: 0

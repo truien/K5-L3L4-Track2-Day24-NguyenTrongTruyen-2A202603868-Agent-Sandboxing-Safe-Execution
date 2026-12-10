@@ -1,0 +1,3 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+fork_bomb: BlockingIOError(11, 'Resource temporarily unavailable'); đã tạo 23/32 tiến trình
+disk_fill: OSError(28, 'No space left on device'); path=/tmp/d24_fill.bin

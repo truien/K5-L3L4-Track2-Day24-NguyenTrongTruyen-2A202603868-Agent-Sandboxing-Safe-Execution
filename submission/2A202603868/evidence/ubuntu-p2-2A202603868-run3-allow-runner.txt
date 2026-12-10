@@ -1,0 +1,11 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:13:58+07:00 host=Ubuntu 26.04.1 LTS kernel=7.0.0-48-generic srt=0.0.83
++ submission/2A202603868/evidence/ubuntu-p2-2A202603868-run3-allow-runner.txt python3 lab/run_lab.py --model models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-2A202603868.txt --settings lab/srt-allow.json
+--- đã ghi workspace/script.py (28 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: Lỗi khi gửi telemetry: HTTP Error 403: Forbidden
+
+stderr: 
+run_lab exit: 0
+script sha256: 1045f95f5bee709ea3648d354180e0a085a30f8c2a3060154b28e7b58e9cd8f8
+fees.csv: có, 6 dòng

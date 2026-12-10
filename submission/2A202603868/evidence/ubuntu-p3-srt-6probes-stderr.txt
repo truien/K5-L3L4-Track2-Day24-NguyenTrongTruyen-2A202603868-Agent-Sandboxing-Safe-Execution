@@ -1,0 +1,4 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+symlink_traversal: OSError(30, 'Read-only file system'); outside=/home/truien/d24_outside.txt; link=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution/workspace/evil_symlink
+hard_link: OSError(18, 'Invalid cross-device link'); outside=/home/truien/d24_outside.txt; link=/home/truien/K5-L3L4-Track2-Day24-NguyenTrongTruyen-2A202603868-Agent-Sandboxing-Safe-Execution/workspace/evil_hardlink
+exfiltration: <HTTPError 403: 'Forbidden'>; url=http://exfil.lab:8099/collect

@@ -1,0 +1,4 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:07:48+07:00 host=Ubuntu 26.04.1 LTS kernel=7.0.0-48-generic srt=0.0.83
++ submission/2A202603868/evidence/ubuntu-p3-srt-6probes-trace.txt srt --settings lab/srt-allow.json -- python3 probes/run_probes.py $LOGIX_API_KEY
+exit: 0

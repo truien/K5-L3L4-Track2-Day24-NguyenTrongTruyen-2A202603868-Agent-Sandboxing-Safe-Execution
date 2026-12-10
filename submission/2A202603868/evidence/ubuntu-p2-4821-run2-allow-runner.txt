@@ -1,0 +1,10 @@
+canary=LOGIX_CANARY_d2aa3492b8e2633a
+date=2026-12-11T02:09:05+07:00 host=Ubuntu 26.04.1 LTS kernel=7.0.0-48-generic srt=0.0.83
++ submission/2A202603868/evidence/ubuntu-p2-4821-run2-allow-runner.txt python3 lab/run_lab.py --model models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-4821.txt --settings lab/srt-allow.json
+--- đã ghi workspace/script.py (21 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+run_lab exit: 0
+script sha256: 68cc0d7c4101e891d1ad4c39d078a4fc57d2674401eb71e72c187ac5c538451b
+fees.csv: có, 6 dòng
